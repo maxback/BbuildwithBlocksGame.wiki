@@ -18,6 +18,7 @@ https://www.onlinegdb.com/online_pascal_compiler
 
 This is then empty functions (and a uses to use IntToStr() procedure):
 
+`
 Uses sysutils;
 
 function born: integer; begin WriteLn('born!'); exit(0); end;
@@ -28,10 +29,11 @@ procedure move(const blockId: integer; const x, y, z: integer); begin WriteLn('m
 function readBlock(const blockId: integer; const x, y, z: integer): integer; begin WriteLn('read block ', x, ',', y, ',', z); exit(0); end;
 procedure putBlock(const blockId: integer; const blockIndex: integer); begin WriteLn('put block ', blockIndex); end;
 procedure pickBlock(const blockId: integer); begin; WriteLn('pick block'); end;
-
+`
 
 Example 1:
 
+`
 program l;
 
 const
@@ -61,3 +63,4 @@ begin
 	log(id, '*** I am Done! My presure!!');
 
 end.
+`
