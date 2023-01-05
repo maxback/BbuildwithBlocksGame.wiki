@@ -68,12 +68,25 @@ A tree block with ramdom size:
 
     program tree;
     
+    //this uses and dummy functions emulate the engile 
+    //Comment in real engine env.
+    Uses sysutils;
+    
+    function born: integer; begin WriteLn('born!'); exit(0); end;
+    procedure log(const blockId: integer; const msg: string); begin WriteLn(msg); end;
+    function read(const blockId: integer; const prop: string): integer; begin WriteLn('read ', prop); exit(0); end;
+    procedure sleep(const blockId: integer; const time: integer); begin WriteLn('sleep ', time); end;
+    procedure move(const blockId: integer; const x, y, z: integer); begin WriteLn('move ', x, ',', y, ',', z); end;
+    function readBlock(const blockId: integer; const x, y, z: integer): integer; begin WriteLn('read block return 2', x, ',', y, ',', z); exit(2); end;
+    procedure putBlock(const blockId: integer; const blockIndex: integer); begin WriteLn('put block ', blockIndex); end;
+    procedure pickBlock(const blockId: integer); begin; WriteLn('pick block'); end;
+    //end of dummy
     
     const
-      C_MIN_H = 5;
-      C_MAX_H = 10;
+      C_MIN_H = 7;
+      C_MAX_H = 15;
       C_MIN_LC = 3;
-      C_MAX_LC = 7;
+      C_MAX_LC = 10;
       
       C_SOIL = 2;
       C_WOOD = 3;
@@ -125,12 +138,12 @@ A tree block with ramdom size:
               for z := cz0 to (cz0 + leafCubeSide - 1) do
                 if Random(2) = 0 Then
                 begin
-                  log(id, 'NEW leafs BLOCK in (' + IntToStr(x) + ',' + IntToStr(y) + ',' + IntToStr(z));
+                  log(id, 'NEW leafs BLOCK in (' + IntToStr(x) + ',' + IntToStr(y) + ',' + IntToStr(z) + ')');
                   move(id, x, y, z);
                   putBlock(id, C_LEAF);
                 end
                 else
-                  log(id, 'NO leafs in (' + IntToStr(x) + ',' + IntToStr(y) + ',' + IntToStr(z));
+                  log(id, 'NO leafs in (' + IntToStr(x) + ',' + IntToStr(y) + ',' + IntToStr(z) + ')');
         
           move(id, x0 + leafCubeSide , y0 + Random(1), z0);
         
@@ -145,4 +158,3 @@ A tree block with ramdom size:
       
     
     end.
-    
