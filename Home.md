@@ -1,4 +1,4 @@
-Welcome to the BbuildwithBlocksGame wiki!
+Welcome to the Build With Blocks Game wiki!
 
 Here I will descrive and anotate items about this project in free style and structure.
 
