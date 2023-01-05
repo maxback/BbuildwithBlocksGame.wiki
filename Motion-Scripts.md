@@ -18,6 +18,8 @@ https://www.onlinegdb.com/online_pascal_compiler
 
 This is then empty functions (and a uses to use IntToStr() procedure):
 
+    //this uses and dummy functions emulate the engile 
+    //Comment in real engine env.
     Uses sysutils;
     
     function born: integer; begin WriteLn('born!'); exit(0); end;
@@ -28,6 +30,7 @@ This is then empty functions (and a uses to use IntToStr() procedure):
     function readBlock(const blockId: integer; const x, y, z: integer): integer; begin WriteLn('read block return 2', x, ',', y, ',', z); exit(2); end;
     procedure putBlock(const blockId: integer; const blockIndex: integer); begin WriteLn('put block ', blockIndex); end;
     procedure pickBlock(const blockId: integer); begin; WriteLn('pick block'); end;
+    //end of dummy
 
 
 Example 1:
