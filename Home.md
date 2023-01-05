@@ -32,3 +32,4 @@ In the example below the expecial functions are:
 
 ![image](https://user-images.githubusercontent.com/36503891/210796690-aafc5054-32c0-45ab-8cb4-77b1e4eb2d65.png)
 
+To more detains go to [Motion Scripts](https://github.com/maxback/BbuildwithBlocksGame/wiki/Motion-Scripts)
