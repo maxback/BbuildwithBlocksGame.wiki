@@ -11,6 +11,7 @@ In this scripts we write a program (like a classic pascal console application) t
 * log(): Send a log message to game (has showed in command log in main window)
 * putBlock(): put a block in the current position
 * pickBlock(): pick a block in the current position
+* moveBlock(): change the bock to a new position with a defined efect
 * move(): Move to x,y,z position
 
 Note: If you insert dummy functions and methos on top of script, the sintaxe can be tested in
@@ -83,6 +84,7 @@ A tree block with ramdom size:
     function readBlock(const blockId: integer; const x, y, z: integer): integer; begin WriteLn('read block return 2', x, ',', y, ',', z); exit(2); end;
     procedure putBlock(const blockId: integer; const blockIndex: integer); begin WriteLn('put block ', blockIndex); end;
     procedure pickBlock(const blockId: integer); begin; WriteLn('pick block'); end;
+    procedure moveBlock(const blockId: integer; const x, y, z: integer; const efect: string); begin WriteLn('move block to ', x, ',', y, ',', z, ' with the efect [', efect, ']'); end;
     }//end of dummy
     
     const
@@ -190,6 +192,7 @@ And a bomb example (conuntdown and then pick ou near blocks?
     function readBlock(const blockId: integer; const x, y, z: integer): integer; begin WriteLn('read block return 2', x, ',', y, ',', z); exit(2); end;
     procedure putBlock(const blockId: integer; const blockIndex: integer); begin WriteLn('put block ', blockIndex); end;
     procedure pickBlock(const blockId: integer); begin; WriteLn('pick block'); end;
+    procedure moveBlock(const blockId: integer; const x, y, z: integer; const efect: string); begin WriteLn('move block to ', x, ',', y, ',', z, ' with the efect [', efect, ']'); end;
     }//end of dummy  
     
     const
@@ -227,22 +230,18 @@ And a bomb example (conuntdown and then pick ou near blocks?
     	  else
     	    log(id, 'TAC!');
     	
-    	  pickBlock(id);
-    	  
     	  case i mod 6 of
-        	  0:  move(id, x - 1, y, z);
-        	  1:  move(id, x + 1, y, z);
-        	  2:  move(id, x, y - 1, z);
-        	  3:  move(id, x, y + 1, z);
-        	  4:  move(id, x, y, z - 1);
-        	  5:  move(id, x, y, z + 1);
+        	  0:  moveBlock(id, x - 1, y, z, 'jump');
+        	  1:  moveBlock(id, x + 1, y, z, 'jump');
+        	  2:  moveBlock(id, x, y - 1, z, 'jump');
+        	  3:  moveBlock(id, x, y + 1, z, 'jump');
+        	  4:  moveBlock(id, x, y, z - 1, 'jump');
+        	  5:  moveBlock(id, x, y, z + 1, 'jump');
     	  end;
     
           //if not the last...
           if i <> (count - 1) then
           begin
-            putBlock(id, blockid);
-            move(id, x, y, z);
             sleep(id, 100);
           end;
     	end;
