@@ -12,6 +12,8 @@ In this scripts we write a program (like a classic pascal console application) t
 * putBlock(): put a block in the current position
 * pickBlock(): pick a block in the current position
 * moveBlock(): change the bock to a new position with a defined efect
+* soundBlock(): Play pnce in background a sound. The parameter n is a number equal or grater that 0 and load from the sabe folder of block.
+  the name of the sound must by [block].png.[n].wav. Exmple of sounds in https://mixkit.co/free-sound-effects/explosion/
 * move(): Move to x,y,z position
 
 Note: If you insert dummy functions and methos on top of script, the sintaxe can be tested in
@@ -31,6 +33,8 @@ This is then empty functions (and a uses to use IntToStr() procedure):
     function readBlock(const blockId: integer; const x, y, z: integer): integer; begin WriteLn('read block return 2', x, ',', y, ',', z); exit(2); end;
     procedure putBlock(const blockId: integer; const blockIndex: integer); begin WriteLn('put block ', blockIndex); end;
     procedure pickBlock(const blockId: integer); begin; WriteLn('pick block'); end;
+    procedure moveBlock(const blockId: integer; const x, y, z: integer; const efect: string); begin WriteLn('move block to ', x, ',', y, ',', z, ' with the efect [', efect, ']'); end;
+    procedure soundBlock(const blockId: integer; const n: integer); begin WriteLn('sound block with n = ', n); end;
     //end of dummy
 
 
@@ -85,6 +89,7 @@ A tree block with ramdom size:
     procedure putBlock(const blockId: integer; const blockIndex: integer); begin WriteLn('put block ', blockIndex); end;
     procedure pickBlock(const blockId: integer); begin; WriteLn('pick block'); end;
     procedure moveBlock(const blockId: integer; const x, y, z: integer; const efect: string); begin WriteLn('move block to ', x, ',', y, ',', z, ' with the efect [', efect, ']'); end;
+    procedure soundBlock(const blockId: integer; const n: integer); begin WriteLn('sound block with n = ', n); end;
     }//end of dummy
     
     const
@@ -193,6 +198,7 @@ And a bomb example (conuntdown and then pick ou near blocks?
     procedure putBlock(const blockId: integer; const blockIndex: integer); begin WriteLn('put block ', blockIndex); end;
     procedure pickBlock(const blockId: integer); begin; WriteLn('pick block'); end;
     procedure moveBlock(const blockId: integer; const x, y, z: integer; const efect: string); begin WriteLn('move block to ', x, ',', y, ',', z, ' with the efect [', efect, ']'); end;
+    procedure soundBlock(const blockId: integer; const n: integer); begin WriteLn('sound block with n = ', n); end;
     }//end of dummy  
     
     const
@@ -200,6 +206,8 @@ And a bomb example (conuntdown and then pick ou near blocks?
       C_MAX_COUNT = 60;
       C_MIN_RADIO = 1;
       C_MAX_RADIO = 15;
+
+      C_SOUND = 0;
     
     
     var
@@ -247,7 +255,9 @@ And a bomb example (conuntdown and then pick ou near blocks?
     	end;
         
         log(id, 'BOOOOOOMM!');
-        
+
+        soundBlock(id, C_SOUND);
+
         radio := C_MIN_RADIO + Random(C_MAX_RADIO - C_MIN_RADIO + 1);
         
         for r := C_MIN_RADIO to radio do
@@ -265,3 +275,9 @@ And a bomb example (conuntdown and then pick ou near blocks?
     	log(id, '*** I am Done! Happy to explode some blocks!!');
     
     end.
+
+Sound for this block: 
+
+bomb.png.0.wav
+
+(origina name is mixkit-sea-mine-explosion-1184.wav from https://mixkit.co/free-sound-effects/explosion/)
