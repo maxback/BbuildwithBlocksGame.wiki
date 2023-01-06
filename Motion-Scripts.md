@@ -221,8 +221,7 @@ And a bomb example (conuntdown and then pick ou near blocks?
       x := read(id, 'x');
       y := read(id, 'y');
       z := read(id, 'z');
-      blockid := read(id, 'blockid');
-      
+
       cx := x;
       cy := y;
       cz := z;
